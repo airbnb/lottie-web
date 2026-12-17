@@ -36,7 +36,7 @@ const expressionHelpers = (function () {
       }
       speed = Math.sqrt(speed) * 100;
     } else {
-      speed = 0;
+      speed = Math.abs(v2 - v1) * 100;
     }
     return speed;
   }
