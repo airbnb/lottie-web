@@ -97,6 +97,26 @@ Or you can use the script file from here:
 https://cdnjs.com/libraries/bodymovin
 Or get it directly from the AE plugin clicking on Get Player
 
+## Choosing a player build
+
+The standard browser bundles in `build/player/` include the following variants:
+
+| File | Available renderers | Expressions and effects |
+| --- | --- | --- |
+| `lottie.js` | `svg`, `canvas`, `html` | Included |
+| `lottie_svg.js` | `svg` | Included |
+| `lottie_canvas.js` | `canvas` | Included |
+| `lottie_html.js` | `html` | Included |
+| `lottie_light.js` | `svg` | Not included |
+| `lottie_light_canvas.js` | `canvas` | Not included |
+| `lottie_light_html.js` | `html` | Not included |
+
+Start with `lottie.js` if you are unsure which build to choose; this is also the default entry point of the npm package. If you only use one renderer, choose its dedicated build. The `light` variants omit expressions and effects to reduce file size, so use them only for animations that do not need those features. See [Lottie Light](https://github.com/airbnb/lottie-web/wiki/Lottie-Light) for more information.
+
+Set the `renderer` option in `loadAnimation()` to a renderer included in your chosen build. Changing this option does not add a renderer omitted from the bundle. Feature support still varies by renderer; see the [feature support table](https://github.com/airbnb/lottie-web/wiki/Features).
+
+Each file above also has a minified `.min.js` counterpart with the same features. The table covers the standard browser bundles, not the separate worker builds or the `esm/` and `cjs/` module formats.
+
 # Demo
 [See a basic implementation here.](https://codepen.io/airnan/project/editor/ZeNONO/) <br/>
 
