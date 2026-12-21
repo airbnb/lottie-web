@@ -181,8 +181,10 @@ const FontManager = (function () {
       var loadedSelector;
       var j;
       fontArr[i].loaded = false;
-      fontArr[i].monoCase = setUpNode(fontArr[i].fFamily, 'monospace');
-      fontArr[i].sansCase = setUpNode(fontArr[i].fFamily, 'sans-serif');
+      if (fontArr[i].fPath) {
+        fontArr[i].monoCase = setUpNode(fontArr[i].fFamily, 'monospace');
+        fontArr[i].sansCase = setUpNode(fontArr[i].fFamily, 'sans-serif');
+      }
       if (!fontArr[i].fPath) {
         fontArr[i].loaded = true;
         _pendingFonts -= 1;
