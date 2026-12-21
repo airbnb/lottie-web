@@ -142,10 +142,14 @@ export type AnimationConfig<T extends RendererType = 'svg'> = {
     }[T]
     audioFactory?(assetPath: string): {
         play(): void
-        seek(): void
-        playing(): void
-        rate(): void
-        setVolume(): void
+        pause(): void
+        /** Get the current playback position in seconds. */
+        seek(): number
+        /** Set the playback position in seconds. */
+        seek(position: number): void
+        playing(): boolean
+        rate(speed: number): void
+        volume(volume: number): void
     }
 }
 
