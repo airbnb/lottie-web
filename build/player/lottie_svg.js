@@ -12744,14 +12744,31 @@
         return null;
       }
       var _propertyGroup = propertyGroupFactory(interfaceFunction, propertyGroup);
-      view.transform.mProps.o.setGroupProperty(PropertyInterface('Opacity', _propertyGroup));
-      view.transform.mProps.p.setGroupProperty(PropertyInterface('Position', _propertyGroup));
-      view.transform.mProps.a.setGroupProperty(PropertyInterface('Anchor Point', _propertyGroup));
-      view.transform.mProps.s.setGroupProperty(PropertyInterface('Scale', _propertyGroup));
-      view.transform.mProps.r.setGroupProperty(PropertyInterface('Rotation', _propertyGroup));
-      if (view.transform.mProps.sk) {
-        view.transform.mProps.sk.setGroupProperty(PropertyInterface('Skew', _propertyGroup));
-        view.transform.mProps.sa.setGroupProperty(PropertyInterface('Skew Angle', _propertyGroup));
+      var transformProperty = view.transform.mProps;
+      var positionProperty;
+      transformProperty.o.setGroupProperty(PropertyInterface('Opacity', _propertyGroup));
+      if (transformProperty.p) {
+        transformProperty.p.setGroupProperty(PropertyInterface('Position', _propertyGroup));
+        positionProperty = ExpressionPropertyInterface(transformProperty.p);
+      } else {
+        transformProperty.px.setGroupProperty(PropertyInterface('X Position', _propertyGroup));
+        transformProperty.py.setGroupProperty(PropertyInterface('Y Position', _propertyGroup));
+        if (transformProperty.pz) {
+          transformProperty.pz.setGroupProperty(PropertyInterface('Z Position', _propertyGroup));
+        }
+        var pxProperty = ExpressionPropertyInterface(transformProperty.px);
+        var pyProperty = ExpressionPropertyInterface(transformProperty.py);
+        var pzProperty = transformProperty.pz ? ExpressionPropertyInterface(transformProperty.pz) : null;
+        positionProperty = function () {
+          return [pxProperty(), pyProperty(), pzProperty ? pzProperty() : 0];
+        };
+      }
+      transformProperty.a.setGroupProperty(PropertyInterface('Anchor Point', _propertyGroup));
+      transformProperty.s.setGroupProperty(PropertyInterface('Scale', _propertyGroup));
+      transformProperty.r.setGroupProperty(PropertyInterface('Rotation', _propertyGroup));
+      if (transformProperty.sk) {
+        transformProperty.sk.setGroupProperty(PropertyInterface('Skew', _propertyGroup));
+        transformProperty.sa.setGroupProperty(PropertyInterface('Skew Angle', _propertyGroup));
       }
       view.transform.op.setGroupProperty(PropertyInterface('Opacity', _propertyGroup));
       Object.defineProperties(interfaceFunction, {
@@ -12759,7 +12776,7 @@
           get: ExpressionPropertyInterface(view.transform.mProps.o)
         },
         position: {
-          get: ExpressionPropertyInterface(view.transform.mProps.p)
+          get: positionProperty,
         },
         anchorPoint: {
           get: ExpressionPropertyInterface(view.transform.mProps.a)
